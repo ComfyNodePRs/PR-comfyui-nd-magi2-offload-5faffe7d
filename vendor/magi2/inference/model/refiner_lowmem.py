@@ -243,7 +243,10 @@ def _attention_off_card(layer, hidden, cos_emb, sin_emb, perm, group_sizes, loca
     # Permuted order, same layout as ``hidden``, so the residual add is a slice copy.
     acc = torch.zeros(n_tok, hq * hd, dtype=torch.float32, device="cpu")
 
+    from inference.utils.layer_offload import raise_if_interrupted
+
     for h0 in range(0, hq, step):
+        raise_if_interrupted()
         h1 = min(h0 + step, hq)
         kv0, kv1 = h0 // ratio, h1 // ratio
         qg = torch.empty(h1 - h0, n_tok, hd, dtype=bf16, device=dev)
@@ -349,7 +352,10 @@ def _layer_forward(layer, hidden, cos_emb, sin_emb, perm, group_sizes, local_att
         if cfg.enable_attn_gating else None
     )
 
+    from inference.utils.layer_offload import raise_if_interrupted
+
     for h0 in range(0, hq, step):
+        raise_if_interrupted()
         h1 = min(h0 + step, hq)
         kv0, kv1 = h0 // ratio, h1 // ratio
         qg = torch.empty(h1 - h0, n_tok, hd, dtype=bf16, device=dev)
@@ -477,6 +483,7 @@ def lowmem_forward(self, x, coords_mapping, modality_mapping, varlen_handler, lo
         torch.cuda.reset_peak_memory_stats()
         t0 = time.perf_counter()
 
+    ulysses_scheduler().reset()
     x = ulysses_scheduler().dispatch(x)
     coords_mapping = ulysses_scheduler().dispatch(coords_mapping)
     modality_mapping = ulysses_scheduler().dispatch(modality_mapping)
@@ -491,7 +498,7 @@ def lowmem_forward(self, x, coords_mapping, modality_mapping, varlen_handler, lo
     post = self.post_adapter
     device = x.device
 
-    from inference.utils.layer_offload import enabled, park_cuda_weights, weights_on
+    from inference.utils.layer_offload import enabled, park_cuda_weights, raise_if_interrupted, weights_on
 
     if enabled() and _small_card(device):
         # ComfyUI fully loads this 13 GiB file ("full load: True", 0 MB free)
@@ -529,6 +536,7 @@ def lowmem_forward(self, x, coords_mapping, modality_mapping, varlen_handler, lo
             hidden[a:b] = embedder(x[perm[a:b], :channels]).to(x.dtype)
 
     for layer in self.block.layers:
+        raise_if_interrupted()
         with weights_on(layer, device):
             hidden = _layer_forward(
                 layer, hidden, cos_emb, sin_emb, perm, group_sizes, local_attn_handler,

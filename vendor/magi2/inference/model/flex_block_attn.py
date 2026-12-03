@@ -961,7 +961,10 @@ def range_flex_attn(
         pending = []
         pending_meta = None
 
+    from inference.utils.layer_offload import raise_if_interrupted
+
     for qs, qe, spans in pieces:
+        raise_if_interrupted()
         clipped, total = _clipped(spans)
         if not clipped:
             continue

@@ -4097,10 +4097,11 @@ class TransformerBlock(nn.Module):
                     use_reentrant=False,
                 )
         else:
-            from inference.utils.layer_offload import call_on_cuda, enabled as offload_enabled
+            from inference.utils.layer_offload import call_on_cuda, raise_if_interrupted, enabled as offload_enabled
 
             split = offload_enabled() and _attention_head_group()
             for layer in self.layers:
+                raise_if_interrupted()
                 if split:
                     # Experts stay in RAM during attention. Same layer maths.
                     x = _streamed_layer(
@@ -4182,6 +4183,7 @@ class Transformer(nn.Module):
         varlen_handler: VarlenHandler,
         time_token_sequence: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
+        ulysses_scheduler().reset()
         x = ulysses_scheduler().dispatch(x)
         coords_mapping = ulysses_scheduler().dispatch(coords_mapping)
         modality_mapping = ulysses_scheduler().dispatch(modality_mapping)

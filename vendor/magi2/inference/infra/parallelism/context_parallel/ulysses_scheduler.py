@@ -40,6 +40,14 @@ class UlyssesScheduler(Generic[T]):
         """Initialize the naive Ulysses scheduler."""
         self._cp_split_sizes: Optional[List[int]] = None
 
+    def reset(self) -> None:
+        """Forget split sizes from a forward that did not reach undispatch.
+
+        Stop raises in the middle of a step, so ``undispatch`` never clears
+        them. The next clip can have a different token count.
+        """
+        self._cp_split_sizes = None
+
     @property
     def cp_split_sizes(self):
         """Get the current context parallel split sizes."""

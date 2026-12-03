@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-nd-magi2-offload"
 description = "MAGI-2 Preview in ComfyUI with per-layer CPU/GPU streaming for 16 GB-class cards. Based on Colnb83/comfyui-magi2-native and SandAI-org/MAGI-2-preview (Apache-2.0)."
-version = "1.0.0"
+version = "1.0.1"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

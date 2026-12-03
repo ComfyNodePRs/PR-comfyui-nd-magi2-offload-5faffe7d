@@ -17,6 +17,22 @@ def enabled() -> bool:
     return os.environ.get("MAGI2_LAYER_OFFLOAD", "0") == "1"
 
 
+def raise_if_interrupted() -> None:
+    """Honour ComfyUI's Stop button between layers, not only between steps.
+
+    The flag is read on the Python side. A CUDA kernel that is already running,
+    including one stalled in shared GPU memory, finishes first. The next layer
+    is not copied to the card.
+    """
+    try:
+        import comfy.model_management as mm
+    except Exception:
+        return
+    throw = getattr(mm, "throw_exception_if_processing_interrupted", None)
+    if throw is not None:
+        throw()
+
+
 def _tracked(module):
     """Parameters and buffers of ``module``, each object once.
 

@@ -2164,9 +2164,10 @@ class TransformerBlock(torch.nn.Module):
             - text_mask: (num_tokens, )
         """
 
-        from inference.utils.layer_offload import call_on_cuda
+        from inference.utils.layer_offload import call_on_cuda, raise_if_interrupted
 
         for layer in self.layers:
+            raise_if_interrupted()
             x = call_on_cuda(
                 layer,
                 x,
@@ -2279,6 +2280,7 @@ class Transformer(torch.nn.Module):
             x(torch.Tensor): Processed input features
 
         """
+        ulysses_scheduler().reset()
         x = ulysses_scheduler().dispatch(x)
         coords_mapping = ulysses_scheduler().dispatch(coords_mapping)
         modality_mapping = ulysses_scheduler().dispatch(modality_mapping)
