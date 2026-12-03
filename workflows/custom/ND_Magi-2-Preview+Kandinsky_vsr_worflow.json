@@ -1,0 +1,2082 @@
+{
+  "id": "e602b448-b436-4a46-aae3-83389da702b4",
+  "revision": 0,
+  "last_node_id": 91,
+  "last_link_id": 128,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "EmptyMAGI2Latent",
+      "pos": [
+        920,
+        620
+      ],
+      "size": [
+        540,
+        150
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 93
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 97
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 1,
+          "links": [
+            90
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyMAGI2Latent"
+      },
+      "widgets_values": [
+        512,
+        304,
+        1,
+        8
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 304,
+        "batch_size": 1,
+        "seconds": 8
+      }
+    },
+    {
+      "id": 6,
+      "type": "MAGI2Sigmas",
+      "pos": [
+        920,
+        290
+      ],
+      "size": [
+        540,
+        90
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2Sigmas"
+      },
+      "widgets_values": [
+        30,
+        5.5
+      ],
+      "widgets_values_named": {
+        "steps": 30,
+        "shift": 5.5
+      }
+    },
+    {
+      "id": 7,
+      "type": "MAGI2SamplerUniPC",
+      "pos": [
+        920,
+        420
+      ],
+      "size": [
+        540,
+        30
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2SamplerUniPC"
+      }
+    },
+    {
+      "id": 8,
+      "type": "RandomNoise",
+      "pos": [
+        920,
+        490
+      ],
+      "size": [
+        540,
+        90
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        2226,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 2226,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 10,
+      "type": "VAELoader",
+      "pos": [
+        -620,
+        620
+      ],
+      "size": [
+        400,
+        60
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            31,
+            87
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan2.2_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "wan2.2_vae.safetensors"
+      }
+    },
+    {
+      "id": 2,
+      "type": "MAGI2TextEncode",
+      "pos": [
+        280,
+        80
+      ],
+      "size": [
+        540,
+        510
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 111
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 31
+        },
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 94
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 98
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2TextEncode"
+      },
+      "widgets_values": [
+        "Medium shot, handheld selfie-style camera held at arm's length in front of her, slight natural shake, framing from the waist up with her breasts clearly centered and fully visible. \nA beautiful 25-year-old woman with long wavy blonde hair, blue eyes and full lips. She walks confidently and slowly forward along a busy modern city sidewalk in a crowded metropolis during bright daytime. She wearing light-blue split bikini and her large natural breasts bouncing softly and naturally with each step. She looks straight into the camera the entire time with a coquettish playful smile, then her lips move and she speaks clearly in Russian with lip sync: \"Привет народ! Это генерация на модели МАГИ два - Превью, всего на шестнадцати гигабайтной карте!\". \n\nBright natural daylight with soft shadows, photorealistic, sharp detail on skin, busy background with blurred pedestrians and traffic. \n\nAudio: her clear Russian voice speaking the line, soft city ambient noise of distant traffic and crowd chatter, no music.",
+        "prompt",
+        "text_encoders/magi2_preview\\qwen3.5-27b-magi2-preview-nvfp4.safetensors",
+        384,
+        256,
+        "gpu (low RAM)",
+        false
+      ],
+      "widgets_values_named": {
+        "text": "Medium shot, handheld selfie-style camera held at arm's length in front of her, slight natural shake, framing from the waist up with her breasts clearly centered and fully visible. \nA beautiful 25-year-old woman with long wavy blonde hair, blue eyes and full lips. She walks confidently and slowly forward along a busy modern city sidewalk in a crowded metropolis during bright daytime. She wearing light-blue split bikini and her large natural breasts bouncing softly and naturally with each step. She looks straight into the camera the entire time with a coquettish playful smile, then her lips move and she speaks clearly in Russian with lip sync: \"Привет народ! Это генерация на модели МАГИ два - Превью, всего на шестнадцати гигабайтной карте!\". \n\nBright natural daylight with soft shadows, photorealistic, sharp detail on skin, busy background with blurred pedestrians and traffic. \n\nAudio: her clear Russian voice speaking the line, soft city ambient noise of distant traffic and crowd chatter, no music.",
+        "kind": "prompt",
+        "text_encoder": "text_encoders/magi2_preview\\qwen3.5-27b-magi2-preview-nvfp4.safetensors",
+        "width": 384,
+        "height": 256,
+        "text_encoder_device": "gpu (low RAM)",
+        "verbose": false
+      }
+    },
+    {
+      "id": 5,
+      "type": "MAGI2Guider",
+      "pos": [
+        920,
+        80
+      ],
+      "size": [
+        540,
+        170
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 57
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2Guider"
+      },
+      "widgets_values": [
+        3.5,
+        6,
+        0.4,
+        false
+      ],
+      "widgets_values_named": {
+        "video_cfg": 3.5,
+        "audio_cfg": 6,
+        "cfg_rescale": 0.4,
+        "verbose": false
+      }
+    },
+    {
+      "id": 9,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1560,
+        80
+      ],
+      "size": [
+        480,
+        940
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 6
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 7
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 106
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 9
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            13,
+            65
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "title": "SamplerCustomAdvanced (Preview)",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 12,
+      "type": "MAGI2AudioDecode",
+      "pos": [
+        -620,
+        720
+      ],
+      "size": [
+        400,
+        70
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            89,
+            125
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2AudioDecode"
+      },
+      "widgets_values": [
+        "vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "audio_vae": "vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors"
+      }
+    },
+    {
+      "id": 29,
+      "type": "MAGI2TextEncode",
+      "pos": [
+        280,
+        640
+      ],
+      "size": [
+        540,
+        290
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 95
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 99
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2TextEncode"
+      },
+      "widgets_values": [
+        "",
+        "default negative prompt",
+        "text_encoders/magi2_preview\\qwen3.5-27b-magi2-preview-nvfp4.safetensors",
+        384,
+        256,
+        "gpu (low RAM)",
+        false
+      ],
+      "widgets_values_named": {
+        "text": "",
+        "kind": "default negative prompt",
+        "text_encoder": "text_encoders/magi2_preview\\qwen3.5-27b-magi2-preview-nvfp4.safetensors",
+        "width": 384,
+        "height": 256,
+        "text_encoder_device": "gpu (low RAM)",
+        "verbose": false
+      }
+    },
+    {
+      "id": 32,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        -620,
+        340
+      ],
+      "size": [
+        400,
+        60
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "id": 41,
+      "type": "MAGI2StepCache",
+      "pos": [
+        -620,
+        440
+      ],
+      "size": [
+        400,
+        130
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2StepCache"
+      },
+      "widgets_values": [
+        0.4,
+        0.2,
+        0.9,
+        false
+      ],
+      "widgets_values_named": {
+        "reuse_threshold": 0.4,
+        "start_percent": 0.2,
+        "end_percent": 0.9,
+        "verbose": false
+      }
+    },
+    {
+      "id": 44,
+      "type": "MAGI2VRAM",
+      "pos": [
+        -620,
+        210
+      ],
+      "size": [
+        400,
+        90
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 103
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2VRAM"
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "widgets_values_named": {
+        "budget": "auto",
+        "verbose": false
+      }
+    },
+    {
+      "id": 49,
+      "type": "MAGI2UnloadModel",
+      "pos": [
+        2060,
+        80
+      ],
+      "size": [
+        420,
+        90
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2UnloadModel"
+      },
+      "widgets_values": [
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "free_ram": true,
+        "verbose": false
+      }
+    },
+    {
+      "id": 65,
+      "type": "VAEDecode",
+      "pos": [
+        2060,
+        210
+      ],
+      "size": [
+        420,
+        60
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 86
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            88,
+            118
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 66,
+      "type": "CreateVideo",
+      "pos": [
+        2060,
+        310
+      ],
+      "size": [
+        420,
+        180
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 88
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 89
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 90
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            91
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "h264"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "h264"
+      }
+    },
+    {
+      "id": 67,
+      "type": "SaveVideo",
+      "pos": [
+        2500,
+        80
+      ],
+      "size": [
+        510,
+        1070
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "Save Video (Preview)",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "MAGI-2/MAGI-2_preview",
+        "mp4",
+        "h264",
+        "re-encode",
+        16,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MAGI-2/MAGI-2_preview",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": 16,
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 69,
+      "type": "MAGI2AspectSize",
+      "pos": [
+        920,
+        810
+      ],
+      "size": [
+        540,
+        170
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "preview_width",
+          "type": "INT",
+          "links": [
+            93,
+            94,
+            95,
+            109
+          ]
+        },
+        {
+          "name": "preview_height",
+          "type": "INT",
+          "links": [
+            97,
+            98,
+            99,
+            110
+          ]
+        },
+        {
+          "name": "refiner_width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "refiner_height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MAGI2AspectSize"
+      },
+      "widgets_values": [
+        "9:16 (portrait)",
+        "9:16 | 384×672",
+        "9:16 | 816×1440"
+      ],
+      "widgets_values_named": {
+        "aspect": "9:16 (portrait)",
+        "preview": "9:16 | 384×672",
+        "refiner": "9:16 | 816×1440"
+      }
+    },
+    {
+      "id": 71,
+      "type": "UNETLoader",
+      "pos": [
+        -620,
+        80
+      ],
+      "size": [
+        400,
+        90
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "title": "Load Diffusion Model (Preview)",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "Magi2-preview\\magi2_preview_nvfp4_comfy.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Magi2-preview\\magi2_preview_nvfp4_comfy.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 74,
+      "type": "LoadImage",
+      "pos": [
+        -120,
+        80
+      ],
+      "size": [
+        300,
+        420
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 6,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            108
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 76,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        -120,
+        540
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 16,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 108
+        },
+        {
+          "name": "resize_type.width",
+          "type": "INT",
+          "widget": {
+            "name": "resize_type.width"
+          },
+          "link": 109
+        },
+        {
+          "name": "resize_type.height",
+          "type": "INT",
+          "widget": {
+            "name": "resize_type.height"
+          },
+          "link": 110
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "IMAGE",
+          "links": [
+            111,
+            112
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "widgets_values": [
+        "scale dimensions",
+        512,
+        512,
+        "center",
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale dimensions",
+        "resize_type.width": 512,
+        "resize_type.height": 512,
+        "resize_type.crop": "center",
+        "scale_method": "lanczos"
+      }
+    },
+    {
+      "id": 78,
+      "type": "PreviewImage",
+      "pos": [
+        -120,
+        740
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 19,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 112
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 79,
+      "type": "MarkdownNote",
+      "pos": [
+        -1250,
+        30
+      ],
+      "size": [
+        570,
+        750
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "MAGI 2 - Preview | RU",
+      "properties": {},
+      "widgets_values": [
+        "\n# MAGI-2 Preview\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [comfyui-nd-magi2-offload](https://github.com/neural-dreamer/comfyui-nd-magi2-offload)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/comfyui-nd-magi2-offload\n```\n\nНе ставь рядом с `comfyui-magi2-native`. Оба пака регистрируют один и тот же тип модели.\n\nЭто MAGI-2 Preview, не полный MAGI-2. На видеокарте 16 ГБ модель идёт по одному слою. Сами веса лежат в оперативной памяти, поэтому нужно много RAM, ориентир около 128 ГБ.\n\n## Веса\n\nВсе пять файлов: [NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy)\n\n| Файл | Куда положить |\n| --- | --- |\n| [magi2_preview_nvfp4_comfy.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_preview_nvfp4_comfy.safetensors) (71.8 ГБ) | `ComfyUI/models/diffusion_models/` |\n| [magi2_refiner.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_refiner.safetensors) (13.5 ГБ) | `ComfyUI/models/diffusion_models/` |\n| [qwen3.5-27b-magi2-preview-nvfp4.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/text_encoders/qwen3.5-27b-magi2-preview-nvfp4.safetensors) (15.1 ГБ) | `ComfyUI/models/text_encoders/` |\n| [wan2.2_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/wan2.2_vae.safetensors) (1.3 ГБ) | `ComfyUI/models/vae/` |\n| [stable-audio-open-1_magi2-preview_audio_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors) (4.5 ГБ) | `ComfyUI/models/vae/` |\n\nТекстовый энкодер выбирается в **ND MAGI-2 Text Encode**, не в CLIPLoader. Видео декодирует Wan VAE, звук — файл Stable Audio.\n\nАудио-VAE не под Apache-2.0. У него [лицензия Stability AI](https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md). Остальные четыре файла — Apache-2.0.\n\n___\n\n## Создано - Neural Dreamer\n#### Вы может поддержать меня тут:\n### 🧡 [Boosty](https://boosty.to/neural_dreamer)\n### 🖤 [Patreon](https://www.patreon.com/cw/neural_dreamer)\n### ❤️ [YouTube](https://www.youtube.com/@neural_dreamer)\n### 💙 [VK](https://vk.ru/neural_dreamer)\n### 💜 [CivitAI](https://civitai.red/user/Neural_Dreamer)\n- \n### 🔗 [GitHub](https://github.com/neural-dreamer)\n### 🔗 [HuggingFace](https://huggingface.co/NeuralDreamer)"
+      ],
+      "widgets_values_named": {
+        "text": "\n# MAGI-2 Preview\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [comfyui-nd-magi2-offload](https://github.com/neural-dreamer/comfyui-nd-magi2-offload)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/comfyui-nd-magi2-offload\n```\n\nНе ставь рядом с `comfyui-magi2-native`. Оба пака регистрируют один и тот же тип модели.\n\nЭто MAGI-2 Preview, не полный MAGI-2. На видеокарте 16 ГБ модель идёт по одному слою. Сами веса лежат в оперативной памяти, поэтому нужно много RAM, ориентир около 128 ГБ.\n\n## Веса\n\nВсе пять файлов: [NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy)\n\n| Файл | Куда положить |\n| --- | --- |\n| [magi2_preview_nvfp4_comfy.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_preview_nvfp4_comfy.safetensors) (71.8 ГБ) | `ComfyUI/models/diffusion_models/` |\n| [magi2_refiner.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_refiner.safetensors) (13.5 ГБ) | `ComfyUI/models/diffusion_models/` |\n| [qwen3.5-27b-magi2-preview-nvfp4.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/text_encoders/qwen3.5-27b-magi2-preview-nvfp4.safetensors) (15.1 ГБ) | `ComfyUI/models/text_encoders/` |\n| [wan2.2_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/wan2.2_vae.safetensors) (1.3 ГБ) | `ComfyUI/models/vae/` |\n| [stable-audio-open-1_magi2-preview_audio_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors) (4.5 ГБ) | `ComfyUI/models/vae/` |\n\nТекстовый энкодер выбирается в **ND MAGI-2 Text Encode**, не в CLIPLoader. Видео декодирует Wan VAE, звук — файл Stable Audio.\n\nАудио-VAE не под Apache-2.0. У него [лицензия Stability AI](https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md). Остальные четыре файла — Apache-2.0.\n\n___\n\n## Создано - Neural Dreamer\n#### Вы может поддержать меня тут:\n### 🧡 [Boosty](https://boosty.to/neural_dreamer)\n### 🖤 [Patreon](https://www.patreon.com/cw/neural_dreamer)\n### ❤️ [YouTube](https://www.youtube.com/@neural_dreamer)\n### 💙 [VK](https://vk.ru/neural_dreamer)\n### 💜 [CivitAI](https://civitai.red/user/Neural_Dreamer)\n- \n### 🔗 [GitHub](https://github.com/neural-dreamer)\n### 🔗 [HuggingFace](https://huggingface.co/NeuralDreamer)"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 80,
+      "type": "MarkdownNote",
+      "pos": [
+        -1250,
+        820
+      ],
+      "size": [
+        570,
+        750
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "MAGI 2 - Preview | EN",
+      "properties": {},
+      "widgets_values": [
+        "# MAGI-2 Preview\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [comfyui-nd-magi2-offload](https://github.com/neural-dreamer/comfyui-nd-magi2-offload)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/comfyui-nd-magi2-offload\n```\n\nDo not install it next to `comfyui-magi2-native`. Both packs register the same model type.\n\nThis is MAGI-2 Preview, not the full MAGI-2. On a 16 GB GPU the model runs one layer at a time. The weights stay in system RAM, so the PC needs a lot of it, about 128 GB.\n\n## Weights\n\nAll five files: [NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy)\n\n| File | Where to put it |\n| --- | --- |\n| [magi2_preview_nvfp4_comfy.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_preview_nvfp4_comfy.safetensors) (71.8 GB) | `ComfyUI/models/diffusion_models/` |\n| [magi2_refiner.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_refiner.safetensors) (13.5 GB) | `ComfyUI/models/diffusion_models/` |\n| [qwen3.5-27b-magi2-preview-nvfp4.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/text_encoders/qwen3.5-27b-magi2-preview-nvfp4.safetensors) (15.1 GB) | `ComfyUI/models/text_encoders/` |\n| [wan2.2_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/wan2.2_vae.safetensors) (1.3 GB) | `ComfyUI/models/vae/` |\n| [stable-audio-open-1_magi2-preview_audio_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors) (4.5 GB) | `ComfyUI/models/vae/` |\n\nPick the text encoder in **ND MAGI-2 Text Encode**, not in CLIPLoader. Wan VAE decodes the video. The Stable Audio file decodes the sound.\n\nThe audio VAE is not Apache-2.0. It stays under the [Stability AI license](https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md). The other four files are Apache-2.0.\n___\n\n## Crated by Neural Dreamer\n#### You can support me here:\n### 🖤 [Patreon](https://www.patreon.com/cw/neural_dreamer)\n### 🧡 [Boosty](https://boosty.to/neural_dreamer)\n### ❤️ [YouTube](https://www.youtube.com/@neural_dreamer)\n### 💙 [VK](https://vk.ru/neural_dreamer)\n### 💜 [CivitAI](https://civitai.red/user/Neural_Dreamer)\n- \n### 🔗 [GitHub](https://github.com/neural-dreamer)\n### 🔗 [HuggingFace](https://huggingface.co/NeuralDreamer)"
+      ],
+      "widgets_values_named": {
+        "text": "# MAGI-2 Preview\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [comfyui-nd-magi2-offload](https://github.com/neural-dreamer/comfyui-nd-magi2-offload)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/comfyui-nd-magi2-offload\n```\n\nDo not install it next to `comfyui-magi2-native`. Both packs register the same model type.\n\nThis is MAGI-2 Preview, not the full MAGI-2. On a 16 GB GPU the model runs one layer at a time. The weights stay in system RAM, so the PC needs a lot of it, about 128 GB.\n\n## Weights\n\nAll five files: [NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy)\n\n| File | Where to put it |\n| --- | --- |\n| [magi2_preview_nvfp4_comfy.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_preview_nvfp4_comfy.safetensors) (71.8 GB) | `ComfyUI/models/diffusion_models/` |\n| [magi2_refiner.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/diffusion_models/magi2_refiner.safetensors) (13.5 GB) | `ComfyUI/models/diffusion_models/` |\n| [qwen3.5-27b-magi2-preview-nvfp4.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/text_encoders/qwen3.5-27b-magi2-preview-nvfp4.safetensors) (15.1 GB) | `ComfyUI/models/text_encoders/` |\n| [wan2.2_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/wan2.2_vae.safetensors) (1.3 GB) | `ComfyUI/models/vae/` |\n| [stable-audio-open-1_magi2-preview_audio_vae.safetensors](https://huggingface.co/NeuralDreamer/MAGI-2-Preview-NVFP4-Comfy/blob/main/comfyui/vae/stable-audio-open-1_magi2-preview_audio_vae.safetensors) (4.5 GB) | `ComfyUI/models/vae/` |\n\nPick the text encoder in **ND MAGI-2 Text Encode**, not in CLIPLoader. Wan VAE decodes the video. The Stable Audio file decodes the sound.\n\nThe audio VAE is not Apache-2.0. It stays under the [Stability AI license](https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md). The other four files are Apache-2.0.\n___\n\n## Crated by Neural Dreamer\n#### You can support me here:\n### 🖤 [Patreon](https://www.patreon.com/cw/neural_dreamer)\n### 🧡 [Boosty](https://boosty.to/neural_dreamer)\n### ❤️ [YouTube](https://www.youtube.com/@neural_dreamer)\n### 💙 [VK](https://vk.ru/neural_dreamer)\n### 💜 [CivitAI](https://civitai.red/user/Neural_Dreamer)\n- \n### 🔗 [GitHub](https://github.com/neural-dreamer)\n### 🔗 [HuggingFace](https://huggingface.co/NeuralDreamer)"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 82,
+      "type": "KandinskyVideoSRUpscale",
+      "pos": [
+        3110,
+        270
+      ],
+      "size": [
+        310,
+        290
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "models",
+          "type": "KANDINSKY_VIDEO_SR",
+          "link": 115
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 127
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KandinskyVideoSRUpscale"
+      },
+      "widgets_values": [
+        "2x",
+        42,
+        "fixed",
+        0.2,
+        "h264",
+        25,
+        "fast",
+        129,
+        "pixels"
+      ],
+      "widgets_values_named": {
+        "scale": "2x",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "overlap": 0.2,
+        "encoder": "h264",
+        "fps": 25,
+        "kernels": "fast",
+        "window_frames": 129,
+        "stitch": "pixels"
+      }
+    },
+    {
+      "id": 83,
+      "type": "KandinskyVideoSRLoader",
+      "pos": [
+        -620,
+        840
+      ],
+      "size": [
+        400,
+        160
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "models",
+          "type": "KANDINSKY_VIDEO_SR",
+          "links": [
+            115
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KandinskyVideoSRLoader"
+      },
+      "widgets_values": [
+        "Kandinsky\\kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors",
+        "kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors",
+        "models\\kandinsky6_sr_latent_upscaler_x2_bf16.safetensors",
+        "models\\kandinsky6_sr_latent_upscaler_x4_bf16.safetensors",
+        "none"
+      ],
+      "widgets_values_named": {
+        "dit": "Kandinsky\\kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors",
+        "kvae": "kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors",
+        "upscaler_x2": "models\\kandinsky6_sr_latent_upscaler_x2_bf16.safetensors",
+        "upscaler_x4": "models\\kandinsky6_sr_latent_upscaler_x4_bf16.safetensors",
+        "second_gpu": "none"
+      }
+    },
+    {
+      "id": 84,
+      "type": "SaveVideo",
+      "pos": [
+        3440,
+        80
+      ],
+      "size": [
+        510,
+        1070
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 122
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "Save Video (Upscaled)",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "MAGI-2/MAGI-2_upscaled",
+        "mp4",
+        "h264",
+        "re-encode",
+        16,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MAGI-2/MAGI-2_upscaled",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": 16,
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 85,
+      "type": "FrameInterpolate",
+      "pos": [
+        3110,
+        80
+      ],
+      "size": [
+        310,
+        80
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 119
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 118
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            128
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "multiplier": 2
+      }
+    },
+    {
+      "id": 86,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        -620,
+        1040
+      ],
+      "size": [
+        400,
+        60
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "links": [
+            119
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolationModelLoader"
+      },
+      "widgets_values": [
+        "film_net_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "film_net_fp16.safetensors"
+      }
+    },
+    {
+      "id": 87,
+      "type": "GetVideoComponents",
+      "pos": [
+        3110,
+        600
+      ],
+      "size": [
+        310,
+        110
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 121
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            123
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            124
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      }
+    },
+    {
+      "id": 88,
+      "type": "CreateVideo",
+      "pos": [
+        3110,
+        750
+      ],
+      "size": [
+        310,
+        180
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 123
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 125
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            122
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        30,
+        8,
+        "sRGB",
+        "auto",
+        "h264"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "h264"
+      }
+    },
+    {
+      "id": 89,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        3110,
+        200
+      ],
+      "size": [
+        310,
+        30
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 128
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            127
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      }
+    },
+    {
+      "id": 90,
+      "type": "MarkdownNote",
+      "pos": [
+        -1920,
+        820
+      ],
+      "size": [
+        660,
+        750
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Kandinsky SR | EN",
+      "properties": {},
+      "widgets_values": [
+        "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0."
+      ],
+      "widgets_values_named": {
+        "text": "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0."
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 91,
+      "type": "MarkdownNote",
+      "pos": [
+        -1920,
+        30
+      ],
+      "size": [
+        660,
+        750
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Kandinsky SR | RU",
+      "properties": {},
+      "widgets_values": [
+        "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n"
+      ],
+      "widgets_values_named": {
+        "text": "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    }
+  ],
+  "links": [
+    [
+      4,
+      2,
+      0,
+      5,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      8,
+      0,
+      9,
+      0,
+      "NOISE"
+    ],
+    [
+      7,
+      5,
+      0,
+      9,
+      1,
+      "GUIDER"
+    ],
+    [
+      9,
+      6,
+      0,
+      9,
+      3,
+      "SIGMAS"
+    ],
+    [
+      10,
+      4,
+      0,
+      9,
+      4,
+      "LATENT"
+    ],
+    [
+      13,
+      9,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      29,
+      0,
+      5,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      10,
+      0,
+      2,
+      1,
+      "VAE"
+    ],
+    [
+      50,
+      32,
+      0,
+      41,
+      0,
+      "MODEL"
+    ],
+    [
+      52,
+      44,
+      0,
+      32,
+      0,
+      "MODEL"
+    ],
+    [
+      57,
+      41,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      65,
+      9,
+      0,
+      49,
+      0,
+      "LATENT"
+    ],
+    [
+      86,
+      49,
+      0,
+      65,
+      0,
+      "LATENT"
+    ],
+    [
+      87,
+      10,
+      0,
+      65,
+      1,
+      "VAE"
+    ],
+    [
+      88,
+      65,
+      0,
+      66,
+      0,
+      "IMAGE"
+    ],
+    [
+      89,
+      12,
+      0,
+      66,
+      1,
+      "AUDIO"
+    ],
+    [
+      90,
+      4,
+      1,
+      66,
+      2,
+      "FLOAT"
+    ],
+    [
+      93,
+      69,
+      0,
+      4,
+      0,
+      "INT"
+    ],
+    [
+      94,
+      69,
+      0,
+      2,
+      2,
+      "INT"
+    ],
+    [
+      95,
+      69,
+      0,
+      29,
+      2,
+      "INT"
+    ],
+    [
+      97,
+      69,
+      1,
+      4,
+      1,
+      "INT"
+    ],
+    [
+      98,
+      69,
+      1,
+      2,
+      3,
+      "INT"
+    ],
+    [
+      99,
+      69,
+      1,
+      29,
+      3,
+      "INT"
+    ],
+    [
+      103,
+      71,
+      0,
+      44,
+      0,
+      "MODEL"
+    ],
+    [
+      106,
+      7,
+      0,
+      9,
+      2,
+      "SAMPLER"
+    ],
+    [
+      111,
+      76,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      112,
+      76,
+      0,
+      78,
+      0,
+      "IMAGE"
+    ],
+    [
+      115,
+      83,
+      0,
+      82,
+      0,
+      "KANDINSKY_VIDEO_SR"
+    ],
+    [
+      118,
+      65,
+      0,
+      85,
+      1,
+      "IMAGE"
+    ],
+    [
+      119,
+      86,
+      0,
+      85,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      121,
+      82,
+      0,
+      87,
+      0,
+      "VIDEO"
+    ],
+    [
+      123,
+      87,
+      0,
+      88,
+      0,
+      "IMAGE"
+    ],
+    [
+      124,
+      87,
+      2,
+      88,
+      2,
+      "FLOAT"
+    ],
+    [
+      125,
+      12,
+      0,
+      88,
+      1,
+      "AUDIO"
+    ],
+    [
+      127,
+      89,
+      0,
+      82,
+      2,
+      "IMAGE"
+    ],
+    [
+      128,
+      85,
+      0,
+      89,
+      0,
+      "IMAGE"
+    ],
+    [
+      91,
+      66,
+      0,
+      67,
+      0,
+      "VIDEO"
+    ],
+    [
+      108,
+      74,
+      0,
+      76,
+      0,
+      "IMAGE"
+    ],
+    [
+      109,
+      69,
+      0,
+      76,
+      1,
+      "INT"
+    ],
+    [
+      110,
+      69,
+      1,
+      76,
+      2,
+      "INT"
+    ],
+    [
+      122,
+      88,
+      0,
+      84,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Generation (Upscale)",
+      "bounding": [
+        3070,
+        0,
+        920,
+        1200
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Models (MAGI 2 - Preview)",
+      "bounding": [
+        -660,
+        0,
+        480,
+        1120
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Prompt",
+      "bounding": [
+        240,
+        0,
+        620,
+        970
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Generation Settings",
+      "bounding": [
+        880,
+        0,
+        620,
+        1020
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Generation (Preview)",
+      "bounding": [
+        1520,
+        0,
+        1530,
+        1200
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "I2V (First Frame)",
+      "bounding": [
+        -160,
+        0,
+        380,
+        1120
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7188655660378119,
+      "offset": [
+        858.7755144281098,
+        366.435149286263
+      ]
+    },
+    "frontendVersion": "1.59.6",
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": false,
+    "VHS_KeepIntermediate": false
+  },
+  "version": 0.4
+}
