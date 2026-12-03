@@ -1,0 +1,22 @@
+name: Publish to Comfy registry
+
+# Manual only until the registry API key exists as the repo secret
+# REGISTRY_ACCESS_TOKEN and PublisherId is set in pyproject.toml.
+# After the first successful publish you can also run this on version bumps:
+#   push:
+#     branches: [main]
+#     paths: ["pyproject.toml"]
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-node:
+    name: Publish Custom Node to registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Publish Custom Node
+        uses: Comfy-Org/publish-node-action@main
+        with:
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}

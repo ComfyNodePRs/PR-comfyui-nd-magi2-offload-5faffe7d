@@ -1,0 +1,11 @@
+# Beyond what ComfyUI itself installs.
+# Official triton has no Windows wheels, so "triton>=3.5" fails there with
+# "from versions: none". Windows ComfyUI builds already use triton-windows
+# (the import name is still triton). Pip skips the line that does not match.
+triton>=3.5; sys_platform != "win32"
+triton-windows>=3.5; sys_platform == "win32"
+transformers>=5.5
+einops
+pydantic>=2
+pydantic-settings
+scipy

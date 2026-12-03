@@ -1,0 +1,28 @@
+comfyui-nd-magi2-offload
+Copyright 2026 the authors of this repository
+
+This product includes software from:
+
+  MAGI-2 Preview inference
+  Copyright 2025-2026 SandAI
+  https://github.com/SandAI-org/MAGI-2-preview
+  Apache License 2.0
+
+  ComfyUI integration adapted from comfyui-magi2-native
+  https://github.com/Colnb83/comfyui-magi2-native
+  Apache License 2.0
+
+  Tokenizer and config files in assets/qwen35/
+  https://huggingface.co/berkerdooo/Qwen3.5-27B-NVFP4
+  Apache License 2.0
+  See also assets/qwen35/NOTICE.txt
+
+The layer-offload path, the 16 GB refiner changes, and the ND MAGI-2 nodes
+added in this repository are released under the same Apache License 2.0.
+
+Model weights are not part of this repository. MAGI-2 Preview checkpoints
+published by SandAI are under their Apache-2.0 release. stable-audio-open-1.0,
+if you download it, stays under Stability AI's own license.
+
+This repository is not affiliated with, endorsed by, or maintained by SandAI
+or the author of comfyui-magi2-native.
