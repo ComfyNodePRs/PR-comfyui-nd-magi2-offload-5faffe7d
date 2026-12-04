@@ -1620,10 +1620,10 @@
       "title": "Kandinsky SR | EN",
       "properties": {},
       "widgets_values": [
-        "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0."
+        "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0.\n\n\n___\n<br/>\n\n## Fram Interpolation model\n\n| File | Where to put it |\n| --- | --- |\n| [film_net_fp16.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors) (65.7 MB) | `models/frame_interpolation`\n"
       ],
       "widgets_values_named": {
-        "text": "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0."
+        "text": "# Kandinsky SR\n\nIf the nodes in this graph are red, install the pack first. Then restart ComfyUI.\n\n**Nodes:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nFolder:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nThere is nothing else to install. In Manager, search for Kandinsky SR. This is Kandinsky video super-resolution: x2, x2.25 and x4. The weights are not retrained. They are packed into one file for ComfyUI.\n\n## Weights\n\nAll files: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nThe `kandinsky-sr` folders inside `models` are required. Without them the node will not see the file.\n\n| File | Where to put it | Used for |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 GB) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | video, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 GB) | `ComfyUI/models/vae/kandinsky-sr/` | video VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 and x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 GB) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nAll four are required. There is one model, the int8 file. Pick the upscaler for the scale: x2 for x2 and x2.25, x4 for x4.\n\nWeights are MIT. The nodes are GPL-3.0.\n\n\n___\n<br/>\n\n## Fram Interpolation model\n\n| File | Where to put it |\n| --- | --- |\n| [film_net_fp16.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors) (65.7 MB) | `models/frame_interpolation`\n"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1650,10 +1650,10 @@
       "title": "Kandinsky SR | RU",
       "properties": {},
       "widgets_values": [
-        "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n"
+        "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n\n___\n<br/>\n\n## Модель интерполяции кадров\n\n| Файл | Куда положить |\n| --- | --- |\n| [film_net_fp16.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors) (65.7 MB) | `models/frame_interpolation`\n"
       ],
       "widgets_values_named": {
-        "text": "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n"
+        "text": "# Kandinsky SR\n\nЕсли ноды в графе красные, сначала поставь пак. Потом перезапусти ComfyUI.\n\n**Ноды:** [ComfyUI-KandinskySR](https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR)\n\nПапка:\n\n```text\nComfyUI/custom_nodes/ComfyUI-KandinskySR\n```\n\nДополнительно ставить ничего не нужно. В Manager пак ищется как Kandinsky SR. Это суперрезолюция видео Kandinsky: x2, x2.25 и x4. Веса не обучены заново, только собраны в один файл под ComfyUI.\n\n## Веса\n\nВсе файлы: [PedroMarinhoDev/Kandinsky-SR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI)\n\nПапки `kandinsky-sr` внутри `models` нужны. Без них нода файл не увидит.\n\n| Файл | Куда положить | Зачем |\n| --- | --- | --- |\n| [kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_int8_convrot.safetensors) (1.96 ГБ) | `ComfyUI/models/diffusion_models/kandinsky-sr/` | видео, int8 |\n| [kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors) (3.48 ГБ) | `ComfyUI/models/vae/kandinsky-sr/` | видео, VAE |\n| [kandinsky6_sr_latent_upscaler_x2_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors) (1.53 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x2 и x2.25 |\n| [kandinsky6_sr_latent_upscaler_x4_bf16.safetensors](https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/blob/main/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors) (2.89 ГБ) | `ComfyUI/models/latent_upscale_models/kandinsky-sr/` | x4 |\n\nНужны все четыре. Модель одна, int8. Апскейлер выбирается под масштаб: x2 для x2 и x2.25, x4 для x4.\n\nВеса под MIT. Ноды под GPL-3.0.\n\n___\n<br/>\n\n## Модель интерполяции кадров\n\n| Файл | Куда положить |\n| --- | --- |\n| [film_net_fp16.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors) (65.7 MB) | `models/frame_interpolation`\n"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1805,43 +1805,11 @@
       "INT"
     ],
     [
-      94,
-      69,
-      0,
-      2,
-      2,
-      "INT"
-    ],
-    [
-      95,
-      69,
-      0,
-      29,
-      2,
-      "INT"
-    ],
-    [
       97,
       69,
       1,
       4,
       1,
-      "INT"
-    ],
-    [
-      98,
-      69,
-      1,
-      2,
-      3,
-      "INT"
-    ],
-    [
-      99,
-      69,
-      1,
-      29,
-      3,
       "INT"
     ],
     [
@@ -1987,6 +1955,38 @@
       84,
       0,
       "VIDEO"
+    ],
+    [
+      94,
+      69,
+      0,
+      2,
+      2,
+      "INT"
+    ],
+    [
+      98,
+      69,
+      1,
+      2,
+      3,
+      "INT"
+    ],
+    [
+      95,
+      69,
+      0,
+      29,
+      2,
+      "INT"
+    ],
+    [
+      99,
+      69,
+      1,
+      29,
+      3,
+      "INT"
     ]
   ],
   "groups": [
@@ -2066,10 +2066,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7188655660378119,
+      "scale": 0.5941037735849686,
       "offset": [
-        858.7755144281098,
-        366.435149286263
+        2550.2764392066465,
+        533.3959844735581
       ]
     },
     "frontendVersion": "1.59.6",
