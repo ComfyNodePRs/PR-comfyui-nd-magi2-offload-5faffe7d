@@ -1,4 +1,4 @@
-# Dropped from the Comfy Registry package. Still committed to git.
+# Исключается из пакета Comfy Registry (но остаётся в git)
 .github/
 __pycache__/
 *.py[cod]
@@ -6,3 +6,8 @@ __pycache__/
 .vscode/
 *.zip
 *.log
+training/
+tools/
+workflows/
+*.md
+!README.md

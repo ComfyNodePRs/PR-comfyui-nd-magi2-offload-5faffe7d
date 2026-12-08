@@ -1,13 +1,12 @@
 name: Publish to Comfy registry
 
-# Manual only until the registry API key exists as the repo secret
-# REGISTRY_ACCESS_TOKEN and PublisherId is set in pyproject.toml.
-# After the first successful publish you can also run this on version bumps:
-#   push:
-#     branches: [main]
-#     paths: ["pyproject.toml"]
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "pyproject.toml"
 
 jobs:
   publish-node:

@@ -17,13 +17,9 @@ dependencies = [
 ]
 
 [project.urls]
-# Fill PublisherId before the first Comfy Registry publish.
-# The project name above cannot be changed after that publish.
 Repository = "https://github.com/neural-dreamer/comfyui-nd-magi2-offload"
 
 [tool.comfy]
-# Id after the @ on https://registry.comfy.org once you create a publisher.
-# Leave empty until then. It cannot be changed later.
-PublisherId = ""
+PublisherId = "neural-dreamer"   
 DisplayName = "ND MAGI-2 Offload"
 Icon = ""
